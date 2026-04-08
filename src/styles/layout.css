@@ -1,0 +1,618 @@
+/* ============================================================
+   THROTTLE HAUS — SISTEMA DE LAYOUT
+   ============================================================ */
+
+/* ════════════════════════════════════════════════════════════
+   1. RESET & BASE
+   ════════════════════════════════════════════════════════════ */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: var(--bg-page); /* #F7F2EB creme */
+  font-family:      var(--font-body);
+  font-size:        var(--text-body);
+  font-weight:      400;
+  color:            var(--color-text);
+  padding:          0;
+}
+
+/* ════════════════════════════════════════════════════════════
+   2. CONTAINER
+   max-width 1280px, centralizado automaticamente
+   ════════════════════════════════════════════════════════════ */
+
+.container {
+  width:     100%;
+  max-width: var(--container-max);  /* 1280px */
+  margin:    0 auto;
+  padding:   0 5%;
+}
+
+.container--narrow {
+  max-width: var(--content-max);    /* 860px — hero inner */
+}
+
+/* ════════════════════════════════════════════════════════════
+   3. HEADER
+   ════════════════════════════════════════════════════════════ */
+
+.header {
+  width:          100%;
+  min-height:     var(--header-height);    /* 80px */
+  display:        flex;
+  flex-direction: row;
+  align-items:    center;
+  padding:        0 var(--header-pad-h);   /* 0 5% */
+  gap:            2.2%;
+  position:       fixed;
+  top:            0;
+  left:           0;
+  z-index:        var(--z-header);
+  transition:     background-color 0.4s ease, transform 0.4s ease, box-shadow 0.4s ease;
+  border-bottom:  none;
+}
+
+.header--transparent {
+  background: transparent;
+}
+.header--transparent .h3,
+.header--transparent .nav-item {
+  color: var(--color-white);
+}
+.header--transparent .btn--cart {
+  color: var(--color-white);
+  border-color: var(--color-white);
+  background: transparent;
+}
+
+.header--solid {
+  background: var(--color-white);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+.header--solid .h3 {
+  color: var(--color-primary);
+}
+.header--solid .nav-item {
+  color: var(--color-text);
+}
+.header--solid .btn--cart {
+  color: var(--color-text);
+  border-color: var(--color-border);
+  background: var(--color-white);
+}
+
+.header--hidden {
+  transform: translateY(-100%);
+}
+
+/* Logo col — 10% desktop, 15% tablet, 30% mobile */
+.header__logo { flex:  0 0 10%; display: flex; align-items: center;}
+.header__logo img { height: 40px; }
+
+/* Nav col — 90% desktop */
+.header__nav  { flex:  1 1 90%; display: flex; justify-content: flex-end; align-items: center; gap: 20px; }
+
+@media (max-width: 1024px) {
+  .header__logo { flex-basis: 15%; }
+  .header__nav  { flex-basis: 85%; gap: 15px; }
+}
+
+@media (max-width: 767px) {
+  .header__logo { flex-basis: 50%; }
+  .header__nav  { flex-basis: 50%; justify-content: flex-end; }
+  .nav-desktop-only { display: none !important; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   4. HERO SECTION
+   Fullscreen (100vh) com vídeo de fundo + overlay 50%
+   Centralizado vertical e horizontal
+   ════════════════════════════════════════════════════════════ */
+
+.hero {
+  position:        relative;
+  min-height:      100vh;  /* TH: fullscreen hero */
+  display:         flex;
+  flex-direction:  column;
+  justify-content: center;
+  align-items:     stretch;
+  padding:         0;
+  overflow:        hidden;
+}
+
+/* Overlay escuro sobre o vídeo */
+.hero::before {
+  content:    '';
+  position:   absolute;
+  inset:      0;
+  background: var(--color-black);
+  opacity:    var(--overlay-hero);  /* 0.5 */
+  z-index:    1;
+}
+
+.hero__inner {
+  position:        relative;
+  z-index:         2;
+  max-width:       var(--content-max);  /* 860px */
+  width:           100%;
+  margin:          0 auto;
+  display:         flex;
+  flex-direction:  column;
+  align-items:     flex-start; /* Changed to left */
+  gap:             20px;
+  text-align:      left; /* Changed to left */
+  padding:         0 5%;
+}
+
+/* Video/Image background */
+.hero__video, .hero__bg {
+  position:   absolute;
+  inset:      0;
+  width:      100%;
+  height:     100%;
+  object-fit: cover;
+  z-index:    0;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+/* ════════════════════════════════════════════════════════════
+   5. PRODUCT GRID SECTION
+   ════════════════════════════════════════════════════════════ */
+
+.section-products {
+  padding: var(--space-section-v) 0;  /* 50px top/bottom */
+  background: var(--color-white);
+}
+
+/* Header row: título à esq + botão à dir */
+.section-products__header {
+  display:               flex;
+  justify-content:       space-between;
+  align-items:           center;
+  margin-bottom:         40px; 
+}
+
+/* 4 colunas desktop → 2 tablet/mobile */
+.product-grid {
+  display:               grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap:                   var(--space-section-gap);  /* 30px */
+}
+
+@media (max-width: 1024px) {
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 767px) {
+  .product-grid                { grid-template-columns: repeat(1, 1fr); }
+  .section-products__header    { flex-direction: column; align-items: flex-start; gap: 15px; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   6. PRODUCT CARD
+   ════════════════════════════════════════════════════════════ */
+
+.product-card {
+  display:        flex;
+  flex-direction: column;
+  gap:            0;
+  padding:        10px;
+  text-align:     center;
+  background:     var(--color-white);
+  border-radius:  8px;
+  transition:     box-shadow 0.3s;
+}
+
+.product-card:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+.product-card__img-wrap { 
+  overflow: hidden; 
+  border-radius: 8px;
+  margin-bottom: 15px;
+  background: #F5F5F5;
+}
+
+.product-card__img {
+  width:        100%;
+  aspect-ratio: 1;
+  object-fit:   cover;
+  display:      block;
+  transition:   transform 0.4s ease;
+}
+
+.product-card:hover .product-card__img {
+  transform: translateY(-5px) scale(1.05);
+}
+
+.product-card__title {
+  text-align:  center;
+  margin-bottom: 5px;
+}
+
+.product-card__price {
+  text-align:  center;
+}
+
+/* ════════════════════════════════════════════════════════════
+   7. IMAGE CONTENT SECTION (com background image + overlay)
+   Ex: "MADE FOR YOUR SPACE" e "SHOP BY COLLECTION"
+   ════════════════════════════════════════════════════════════ */
+
+.section-image-bg {
+  position:       relative;
+  min-height:     500px;
+  display:        flex;
+  flex-direction: row;
+  align-items:    stretch;
+  gap:            30px;
+  border-radius:  20px;
+  overflow:       hidden;
+  padding:        5%;
+  background-size:     cover;
+  background-position: center;
+  margin:         50px auto;
+  max-width:      var(--container-max);
+}
+
+
+
+/* Overlay */
+.section-image-bg::before {
+  content:    '';
+  position:   absolute;
+  inset:      0;
+  background: var(--color-black);
+  opacity:    var(--overlay-section);  /* 0.3 */
+}
+
+.section-image-bg__content {
+  position:        relative;
+  z-index:         2;
+  display:         flex;
+  flex-direction:  column;
+  justify-content: center;
+  gap:             20px;
+  width:           50%;
+}
+
+@media (max-width: 1024px) {
+  .section-image-bg {
+    flex-direction: column;
+    padding:        10% 5%;
+    border-radius:  0;
+  }
+  .section-image-bg__content { width: 100%; }
+}
+
+/* Custom CTA Banner Styling for Desktop & Mobile (Moved cascade down) */
+section.cta-banner-custom {
+  width: 100%;
+  box-sizing: border-box;
+  max-width: 1200px;
+  min-height: 85vh;
+  max-height: 900px;
+  margin: 25px auto 40px auto;
+  border-radius: 40px;
+}
+
+@media (max-width: 1024px) {
+  section.cta-banner-custom {
+    border-radius: 30px;
+    min-height: 70vh;
+    justify-content: center; /* Centers vertically in flex-direction: column */
+  }
+}
+
+@media (max-width: 767px) {
+  section.cta-banner-custom {
+    width: calc(100% - 40px); /* Strict horizontal limit + margins */
+    min-height: 550px;
+    max-height: 650px;
+    margin: 10px auto 30px auto;
+    border-radius: 20px;
+    padding: 30px 20px;
+    justify-content: center; /* Garantir centralização vertical */
+  }
+}
+
+/* ════════════════════════════════════════════════════════════
+   8. CATEGORY BUTTONS ROW
+   ════════════════════════════════════════════════════════════ */
+
+.category-row {
+  display:         grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:             30px;
+  padding:         50px 5%;
+  max-width:       var(--container-max);
+  margin:          0 auto;
+}
+
+.benefit-card {
+  text-align: center;
+  padding: 30px;
+  background: var(--color-white);
+  border-radius: var(--radius-card);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+}
+
+.benefit-icon {
+  margin-bottom: 20px;
+  align-items: center;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 767px) {
+  .category-row { grid-template-columns: 1fr; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   9. TESTIMONIALS / REVIEWS SECTION
+   ════════════════════════════════════════════════════════════ */
+
+.section-reviews {
+  position:   relative;
+  display:    flex;
+  flex-direction: column;
+  gap:        var(--space-review-gap);  /* 90px — exato do TH */
+  padding:    10% 8%;
+  background-color: var(--color-primary);
+  background-size:     cover;
+  background-position: center;
+  background-blend-mode: overlay;
+}
+
+.section-reviews__heading {
+  text-align: center;
+  color: var(--color-white);
+}
+
+.reviews-grid {
+  display:  flex;
+  flex-wrap: wrap;
+  gap:       20px;
+  align-items: stretch;
+  max-width: var(--container-max);
+  margin: 0 auto;
+}
+
+.review-card {
+  background:    var(--color-card-bg);  /* #FFF */
+  border-radius: var(--radius-card);    /* 19px */
+  padding:       var(--space-card-pad); /* 25px */
+  display:       flex;
+  flex-direction: column;
+  gap:           15px;
+  flex:          1 1 30%;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+@media (max-width: 1024px) {
+  .section-reviews { gap: 40px; }
+  .reviews-grid     { flex-direction: column; }
+  .review-card      { flex-basis: 100%; }
+}
+
+/* ════════════════════════════════════════════════════════════
+   10. FOOTER LAYOUT
+   ════════════════════════════════════════════════════════════ */
+
+.footer-main {
+  background: var(--bg-footer-top);  /* #000 */
+  padding:    60px 5% 0;
+  display:    flex;
+  flex-direction: column;
+}
+
+.footer-grid {
+  display:    flex;
+  flex-wrap:  wrap;
+  gap:        50px;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  width: 100%;
+}
+
+.footer-col {
+  flex:      1 1 200px;
+  min-width: 160px;
+}
+
+.footer-logo {
+  display: inline-block;
+  margin-bottom: 20px;
+}
+.footer-logo img {
+  height: 40px;
+  filter: brightness(0) invert(1);
+}
+
+.footer-col a {
+  display: block;
+  margin-bottom: 10px;
+}
+
+/* Footer legal bar */
+.footer-legal {
+  background: var(--bg-footer-bottom);
+  padding:    20px 5%;
+  margin-top: 60px;
+  text-align: center;
+  color:      rgba(255,255,255,0.5);
+  font-size:  14px;
+}
+
+/* ════════════════════════════════════════════════════════════
+   11. BUTTONS
+   ════════════════════════════════════════════════════════════ */
+
+/* ─── BOTÕES — THROTTLE HAUS EXATO ───────────────────────── */
+/* Primary pill: Fundo BRANCO, texto grafite → hover bege-limão */
+.btn {
+  display:          inline-flex;
+  align-items:      center;
+  justify-content:  center;
+  background-color: var(--btn-bg);          /* #FFFFFF */
+  color:            var(--btn-color);        /* #1B252F */
+  font-family:      var(--font-body);        /* Inter */
+  font-size:        16px;
+  font-weight:      600;
+  text-transform:   uppercase;              /* TH usa uppercase */
+  text-decoration:  none;
+  line-height:      1em;
+  letter-spacing:   0px;
+  border-radius:    var(--btn-radius);       /* 30px */
+  padding:          15px 30px;
+  transition:       background-color var(--transition-btn) ease, color var(--transition-btn) ease, transform 0.2s ease;
+  cursor:           pointer;
+  border:           none;
+  word-spacing:     0em;
+}
+
+.btn:hover, .btn:focus {
+  background-color: var(--btn-hover-bg);     /* #E3E0AC — TH hover accent */
+  color:            var(--btn-hover-color);   /* #000000 */
+  transform:        translateY(-2px);
+}
+
+/* Small ghost button (outline) — TH: borda 1px sólida */
+.btn--outline {
+  background:    transparent;
+  color:         var(--color-white);
+  border:        1px solid var(--color-white);
+  border-radius: var(--btn-outline-radius);  /* 30px */
+  font-size:     16px;
+  font-weight:   600;
+  text-transform: uppercase;
+}
+.btn--outline:hover {
+  background: var(--color-white);
+  color:      var(--color-primary);
+}
+
+/* Outline escuro (sobre fundos claros) */
+.btn--outline-dark {
+  background:    transparent;
+  color:         var(--color-primary);
+  border:        1px solid var(--color-primary);
+  border-radius: var(--btn-outline-radius);
+  font-size:     16px;
+  font-weight:   600;
+  text-transform: uppercase;
+  padding:       5px 15px;
+}
+.btn--outline-dark:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color:      var(--color-black);
+}
+
+/* Cart pill — EXATO Throttle Haus */
+.btn--cart {
+  display:         flex;
+  align-items:     center;
+  justify-content: center;
+  padding:         8px 20px;
+  border-radius:   999px;                  /* TH: pill circular */
+  background:      var(--color-white);
+  cursor:          pointer;
+  border:          1px solid var(--color-black);  /* TH: borda preta */
+  font-weight:     500;
+  font-size:       14px;
+  transition:      transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.btn--cart:hover {
+  transform:   var(--cart-hover-scale);     /* scale(1.07) — TH */
+  box-shadow:  var(--cart-hover-shadow);    /* 0 4px 12px ... — TH */
+  border-color: #333333;
+}
+
+/* ════════════════════════════════════════════════════════════
+   12. RESPONSIVITY CLASSES (ProductShowcase, CtaBanner)
+   ════════════════════════════════════════════════════════════ */
+
+.cta-banner-custom {
+  min-height: 650px;
+  border-radius: 50px;
+  max-width: 1280px;
+  display: flex;
+  align-items: center;
+  padding: 5%;
+  overflow: hidden;
+}
+
+.cta-banner-overlay {
+  position: absolute;
+  inset: 0;
+  background: #000000;
+  opacity: 0.35;
+  border-radius: 50px;
+}
+
+@media (max-width: 1024px) {
+  .cta-banner-custom {
+    min-height: 400px;
+    border-radius: 30px;
+    margin: 20px 5% !important;
+    width: 90%;
+  }
+  .cta-banner-overlay {
+    border-radius: 30px;
+  }
+}
+
+/* Product Showcase Grid Responsiveness */
+.mobile-only-product {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .product-showcase-grid {
+    flex-direction: column !important;
+    gap: 30px !important;
+    align-items: center !important;
+  }
+}
+
+@media (max-width: 767px) {
+  .desktop-only-grid {
+    display: none !important;
+  }
+  .mobile-only-product {
+    display: block !important;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  }
+  .product-showcase-grid > div:last-child {
+    gap: 40px !important;
+  }
+  /* Disable sticky hover animations on mobile touch */
+  .mobile-override-row {
+    opacity: 1 !important;
+  }
+  .mobile-override-bar {
+    width: 20px !important;
+    opacity: 1 !important;
+  }
+  .mobile-override-badge {
+    opacity: 1 !important;
+    transform: translateX(0) !important;
+    pointer-events: auto !important;
+  }
+}

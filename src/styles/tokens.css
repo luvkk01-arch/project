@@ -1,0 +1,189 @@
+/* ============================================================
+   THROTTLE HAUS — DESIGN TOKENS (Aplicado em locolchoes)
+   Paleta exata do site Throttle Haus (throttlehaus.ca)
+   ============================================================ */
+
+:root {
+
+  /* ── CORES ─────────────────────────────────────────────── */
+  --color-primary:         #1B252F;   /* Grafite escuro — TH dark text/primary */
+  --color-secondary:       #F7F2EB;   /* Bege-areia claro — TH body background */
+  --color-text:            #1B252F;   /* Texto principal */
+  --color-accent:          #E3E0AC;   /* Bege-limão — TH hover accent EXATO */
+  --color-white:           #FFFFFF;
+  --color-black:           #000000;
+  --color-light:           #FBFBFB;   /* Texto claro sobre fundos escuros */
+  --color-muted:           #F0F0F0;   /* Texto claro em bg dark */
+  --color-subtle:          #696969;   /* Preços / texto secundário */
+  --color-border:          #E1E1E1;   /* Bordas suaves — TH nav dropdown */
+  --color-card-bg:         #FFFFFF;   /* Fundo dos review cards */
+  --color-overlay:         #000000;   /* Overlay de vídeo / imagem */
+  --color-highlight:       #F8F3EF;   /* TH active menu state */
+
+  /* ── PALETA BACKGROUND ──────────────────────────────────── */
+  --bg-page:               #F7F2EB;   /* Fundo global — EXATO do Throttle Haus */
+  --bg-header:             #FFFFFF;   /* Header sólido (shrinker) */
+  --bg-footer-top:         #1B252F;   /* Footer grafite escuro — TH style */
+  --bg-footer-bottom:      #0E1520;   /* Barra legal final do footer */
+
+  /* ── TIPOGRAFIA — FAMÍLIAS ──────────────────────────────── */
+  --font-display:    'Belanosima', sans-serif;   /* Hero/H1 — TH usa Belanosima */
+  --font-body:       'Inter', sans-serif;        /* Corpo, UI, preços, botões */
+  --font-nav:        'Roboto', sans-serif;       /* Navegação desktop/mobile */
+
+  /* ── TIPOGRAFIA — TAMANHOS ──────────────────────────────── */
+  --text-h1:         60px;   /* Hero heading — TH usa 60px desktop */
+  --text-h1-tablet:  60px;
+  --text-h1-mobile:  36px;   /* TH mobile: 36px */
+
+  --text-h2:         48px;
+  --text-h2-tablet:  40px;
+  --text-h2-mobile:  32px;
+
+  --text-h3:         28px;
+  --text-h3-tablet:  26px;
+  --text-h3-mobile:  22px;
+
+  --text-h4:         20px;
+  --text-h4-mobile:  18px;
+
+  --text-body:       18px;
+  --text-small:      16px;
+  --text-xs:         14px;
+
+  --text-nav-desktop:  18px;
+  --text-nav-mobile:   16px;
+  --text-nav-dropdown: 14px;
+
+  --text-price:          14px;
+  --text-price-color:    #696969;
+  --text-product-title:  18px;
+
+  /* ── TIPOGRAFIA — PESOS ─────────────────────────────────── */
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+
+  /* ── TIPOGRAFIA — LINE HEIGHTS ──────────────────────────── */
+  --lh-h1:   60px;
+  --lh-h2:   48px;
+  --lh-h4:   20px;
+  --lh-body: 18px;
+  --lh-nav:  24px;
+
+  /* ── TIPOGRAFIA — LETTER SPACING ─────────────────────────── */
+  --ls-nav:          -0.45px;   /* Nav principal TH */
+  --ls-nav-dropdown: 1.53px;    /* Dropdown uppercase TH */
+  --ls-review-name:  1px;
+  --ls-button-cta:   0px;
+
+  /* ── BOTÕES — THROTTLE HAUS EXATO ───────────────────────── */
+  /* Primary pill: Fundo BRANCO, texto grafite → hover bege-limão #E3E0AC */
+  --btn-bg:              #FFFFFF;
+  --btn-color:           #1B252F;
+  --btn-hover-bg:        #E3E0AC;
+  --btn-hover-color:     #000000;
+  --btn-radius:          30px;
+  --btn-padding-lg:      15px 30px;
+  --btn-padding-sm:      5px 15px;
+
+  /* Outline ghost button */
+  --btn-outline-border:  1px solid #000000;
+  --btn-outline-radius:  30px;
+
+  /* Checkout button */
+  --btn-checkout-radius: 30px;
+  --btn-checkout-border: solid #000000;
+
+  /* ── BORDAS E RAIOS ─────────────────────────────────────── */
+  --radius-card:     19px;   /* Review cards — TH */
+  --radius-section:  50px;   /* Sections arredondadas — TH */
+  --radius-btn:      30px;   /* Botões pill — TH */
+  --radius-pill:     999px;  /* Cart pill circular — TH */
+  --border-nav:      1px solid #E1E1E1;
+
+  /* ── SOMBRAS ─────────────────────────────────────────────── */
+  --shadow-cart-hover: 0 4px 12px rgba(0, 0, 0, 0.12);  /* TH cart pill hover */
+
+  /* ── ESPAÇAMENTO ─────────────────────────────────────────── */
+  --space-section-v:   50px;
+  --space-section-gap: 30px;
+  --space-hero-gap:    30px;
+  --space-review-gap:  90px;
+  --space-card-pad:    25px;
+  --space-card-gap:    20px;
+  --space-card-margin: 10px;
+  --space-footer-cols: 30px;
+
+  /* ── LAYOUT ──────────────────────────────────────────────── */
+  --container-max:  1280px;
+  --content-max:     860px;
+  --header-height:    80px;
+  --header-pad-h:       5%;
+
+  --grid-cols-desktop: 4;
+  --grid-cols-tablet:  2;
+  --grid-cols-mobile:  2;
+
+  /* ── BREAKPOINTS ─────────────────────────────────────────── */
+  --bp-mobile:  767px;
+  --bp-tablet: 1024px;
+
+  /* ── TRANSIÇÕES / ANIMAÇÕES ──────────────────────────────── */
+  --transition-base:     0.4s ease;
+  --transition-fast:     0.2s ease;
+  --transition-slow:     0.8s ease;
+  --transition-header:   transform 0.4s ease, opacity 0.4s ease;
+  --transition-header-m: transform 0.8s ease, opacity 0.8s ease;
+  --transition-btn:      0.4s;
+  --transition-img:      transform 0.2s ease;
+  --transition-icon:     color 0.3s, fill 0.3s;
+
+  /* ── EFEITOS ESPECIAIS ───────────────────────────────────── */
+  --tilt-skew:       skewX(-6deg) translateY(-2px);
+  --tilt-skew-inner: skewX(-6deg);
+
+  /* Image lift — EXATO TH: -5px + scale(1.03) em 0.2s */
+  --img-hover-lift: translateY(-5px) scale(1.03);
+
+  /* Cart pill hover — EXATO TH: scale(1.07) + shadow */
+  --cart-hover-scale:  scale(1.07);
+  --cart-hover-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+  /* Nav underline "grow" from left */
+  --nav-underline-origin: left center;
+
+  /* Header smart scroll */
+  --header-hidden-transform:  translateY(-100%);
+  --header-visible-transform: translateY(0);
+
+  /* Video/Image overlays */
+  --overlay-hero:    0.5;   /* TH hero: 50% dark */
+  --overlay-section: 0.3;   /* TH sections: 30% dark */
+
+  /* ── Z-INDEX ─────────────────────────────────────────────── */
+  --z-header:  9999;
+  --z-sticky:    95;
+}
+
+/* ── MEDIA QUERY OVERRIDES ─────────────────────────────────── */
+@media (max-width: 1024px) {
+  :root {
+    --text-h2:  40px;
+    --lh-h2:    40px;
+    --text-h3:  26px;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --text-h1:     36px;
+    --lh-h1:       36px;
+    --text-h2:     32px;
+    --lh-h2:       32px;
+    --text-h3:     22px;
+    --text-h4:     18px;
+    --text-body:   18px;
+  }
+}

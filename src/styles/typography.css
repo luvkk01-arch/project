@@ -1,0 +1,189 @@
+/* ============================================================
+   THROTTLE HAUS — SISTEMA DE TIPOGRAFIA
+   ============================================================ */
+
+/* ── IMPORTAÇÃO DE FONTES (Google Fonts) ─────────────────── */
+
+
+/* ── HIERARQUIA DE TÍTULOS ───────────────────────────────── */
+
+h1, .h1 {
+  font-family: var(--font-display);  /* Belanosima */
+  font-size:   var(--text-h1);       /* 60px */
+  font-weight: 700;
+  line-height: var(--lh-h1);         /* 60px */
+  color:       var(--color-light);   /* #FBFBFB — uso em dark bg */
+}
+
+h2, .h2 {
+  font-family: var(--font-display);
+  font-size:   var(--text-h2);       /* 48px */
+  font-weight: 700;
+  line-height: var(--lh-h2);         /* 48px */
+}
+
+h3, .h3 {
+  font-family: var(--font-display);
+  font-size:   var(--text-h3);       /* 28px */
+  font-weight: 700;
+}
+
+h4, .h4 {
+  font-family: var(--font-display);
+  font-size:   var(--text-h4);       /* 20px */
+  font-weight: 700;
+}
+
+/* ── CORPO / PARÁGRAFO ──────────────────────────────────── */
+
+body, p, .body-text {
+  font-family: var(--font-body);     /* Inter */
+  font-size:   var(--text-body);     /* 18px */
+  font-weight: 400;
+  line-height: var(--lh-body);       /* 18px */
+  color:       var(--color-text);    /* #000 */
+}
+
+/* ── NAVEGAÇÃO ──────────────────────────────────────────── */
+
+/* Desktop nav item */
+.nav-item {
+  font-family:      var(--font-nav);      /* Roboto */
+  font-size:        18px;
+  font-weight:      500;
+  text-transform:   capitalize;
+  letter-spacing:   -0.45px;
+  line-height:      24px;
+  text-decoration:  none;
+  color:            var(--color-text);
+}
+
+/* Mobile nav item */
+@media (max-width: 1024px) {
+  .nav-item { font-size: 16px; }
+}
+
+/* Dropdown nav */
+.nav-dropdown-item {
+  font-family:    var(--font-nav);
+  font-size:      14px;
+  font-weight:    400;
+  text-transform: uppercase;
+  letter-spacing: 1.53px;
+  text-decoration: none;
+}
+
+/* ── BOTÕES ─────────────────────────────────────────────── */
+
+.btn-text {
+  font-family:    var(--font-body);  /* Inter */
+  font-size:      16px;
+  font-weight:    600;
+  text-transform: uppercase;
+  letter-spacing: 0px;
+  line-height:    1em;
+}
+
+.btn-text-sm {
+  font-family: var(--font-body);
+  font-size:   18px;
+  font-weight: 400;
+}
+
+/* ── PRODUCT CARD ────────────────────────────────────────── */
+
+.product-title {
+  font-family: var(--font-body);   /* Inter */
+  font-size:   18px;
+  font-weight: 500;
+  line-height: 18px;
+  color:       var(--color-text);
+}
+
+.product-price {
+  font-family: var(--font-body);
+  font-size:   14px;
+  font-weight: 400;
+  line-height: 18px;
+  color:       var(--color-subtle); /* #696969 */
+}
+
+/* ── REVIEW / TESTIMONIAL ────────────────────────────────── */
+
+.review-name {
+  font-family:    var(--font-body);
+  font-size:      16px;
+  font-weight:    700;
+  text-transform: capitalize;
+  letter-spacing: 1px;
+  line-height:    1em;
+  color:          var(--color-text);
+}
+
+.review-badge {
+  font-family: var(--font-body);
+  font-size:   16px;
+  font-weight: 300;
+}
+
+.review-body {
+  font-family: var(--font-body);
+  font-size:   18px;
+  font-weight: 400;
+  line-height: 24px;
+}
+
+.review-location {
+  font-family:    var(--font-body);
+  font-size:      16px;
+  font-weight:    300;
+  line-height:    18px;
+  letter-spacing: 0px;
+}
+
+/* ── FOOTER ──────────────────────────────────────────────── */
+
+.footer-heading {
+  font-family: var(--font-display);
+  font-size:   20px;  /* h4 no footer */
+  font-weight: 700;
+  color:       var(--color-white);
+}
+
+.footer-link {
+  font-family: var(--font-body);
+  font-size:   16px;
+  font-weight: 400;
+  color:       var(--color-muted);
+  text-decoration: none;
+}
+
+/* ── SEÇÃO DE CATEGORIA ──────────────────────────────────── */
+
+.section-label {
+  font-family: var(--font-body);
+  font-size:   18px;
+  font-weight: 400;
+}
+
+/* ── PREÇO DO CART ───────────────────────────────────────── */
+
+.cart-subtotal {
+  font-size:   18px;
+  font-weight: 500;
+}
+
+/* ── RESPONSIVIDADE ─────────────────────────────────────── */
+
+@media (max-width: 1024px) {
+  h1, .h1 { font-size: 60px; line-height: 60px; }
+  h2, .h2 { font-size: 40px; line-height: 40px; }
+  h3, .h3 { font-size: 26px; }
+}
+
+@media (max-width: 767px) {
+  h1, .h1 { font-size: 36px; line-height: 36px; }
+  h2, .h2 { font-size: 32px; line-height: 32px; }
+  h3, .h3 { font-size: 22px; line-height: 22px; }
+  h4, .h4 { font-size: 18px; line-height: 18px; }
+}

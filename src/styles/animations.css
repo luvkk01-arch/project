@@ -1,0 +1,180 @@
+/* ============================================================
+   THROTTLE HAUS — ANIMAÇÕES & EFEITOS
+   ============================================================ */
+
+/* ════════════════════════════════════════════════════════════
+   1. KEYFRAMES
+   ════════════════════════════════════════════════════════════ */
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInUp {
+  from { opacity: 0; transform: translateY(48px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes headerSlideDown {
+  from { opacity: 0; transform: translateY(-100%); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ════════════════════════════════════════════════════════════
+   2. CLASSES DE ANIMAÇÃO DE ENTRADA
+   ════════════════════════════════════════════════════════════ */
+
+.anim-fade-in                 { animation: fadeIn    0.6s ease both; }
+.anim-fade-in-delay-100       { animation: fadeIn    0.6s 0.1s ease both; }
+.anim-fade-in-delay-300       { animation: fadeIn    0.6s 0.3s ease both; }
+.anim-fade-in-delay-400       { animation: fadeIn    0.6s 0.4s ease both; }
+.anim-fade-in-delay-500       { animation: fadeIn    0.6s 0.5s ease both; }
+.anim-fade-in-delay-700       { animation: fadeIn    0.6s 0.7s ease both; }
+
+.anim-fade-in-up              { animation: fadeInUp  0.6s ease both; }
+.anim-fade-in-up-delay-300    { animation: fadeInUp  0.6s 0.3s ease both; }
+
+/* slide-in-up — headings principais */
+.anim-slide-in-up             { animation: slideInUp 0.7s ease both; }
+
+/* ════════════════════════════════════════════════════════════
+   3. PRODUCT IMAGE — LIFT & GROW (Throttle Haus EXATO)
+   transition: 0.2s ease / translateY(-5px) scale(1.03)
+   ════════════════════════════════════════════════════════════ */
+
+/* Imagens dentro de product-card */
+.product-card__img {
+  transition: transform 0.2s ease;
+}
+
+.product-card:hover .product-card__img {
+  transform: translateY(-5px) scale(1.03);  /* TH exato */
+}
+
+/* ════════════════════════════════════════════════════════════
+   4. TILT BUTTON — skewX(-6deg) hover effect
+   ════════════════════════════════════════════════════════════ */
+
+.tilt-btn {
+  display:          inline-block;
+  position:         relative;
+  transition:       transform 0.40s ease;
+  transform-origin: center;
+}
+
+.tilt-btn span {
+  display:    inline-block;
+  transition: transform 0.40s ease;
+}
+
+.tilt-btn:hover {
+  transform: skewX(-6deg) translateY(-2px);
+}
+
+.tilt-btn:hover span {
+  transform: skewX(-6deg);
+}
+
+/* ════════════════════════════════════════════════════════════
+   5. NAV UNDERLINE — GROW FROM LEFT (Throttle Haus EXATO)
+   ════════════════════════════════════════════════════════════ */
+
+.nav-item {
+  display:         inline-flex !important;
+  width:           auto !important;
+  position:        relative;
+}
+
+/* ::after é o underline */
+.nav-item::after {
+  content:          '';
+  position:         absolute;
+  bottom:           -4px;
+  left:             0;
+  transform-origin: left center;   /* TH: cresce da esquerda */
+  transform:        scaleX(0);
+  transition:       transform 0.3s ease;
+  height:           2px;
+  background:       currentColor;  /* herda a cor do link (branco ou escuro) */
+  width:            100%;
+}
+
+.nav-item:hover::after {
+  transform: scaleX(1);
+}
+
+/* ════════════════════════════════════════════════════════════
+   6. CART PILL HOVER — scale(1.07) (Throttle Haus EXATO)
+   ════════════════════════════════════════════════════════════ */
+
+.btn--cart {
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.btn--cart:hover {
+  transform:   scale(1.07);                        /* TH exato */
+  box-shadow:  0 4px 12px rgba(0, 0, 0, 0.12);    /* TH exato */
+  border-color: #333333;
+}
+
+/* ════════════════════════════════════════════════════════════
+   7. ICON / SVG TRANSITION
+   ════════════════════════════════════════════════════════════ */
+
+.icon-transition i    { transition: color 0.3s; }
+.icon-transition svg  { transition: fill  0.3s; }
+.icon-transition span { transition: color 0.3s; }
+
+/* ════════════════════════════════════════════════════════════
+   8. HEADER SMART SCROLL STATES
+   Transparent on hero → hide on scroll-down → show on scroll-up
+   ════════════════════════════════════════════════════════════ */
+
+.header--hidden {
+  transform:  translateY(-100%) !important;
+  pointer-events: none;
+}
+
+.header--transparent {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.header--solid {
+  background:  #FFFFFF !important;
+  box-shadow:  0 4px 20px rgba(0, 0, 0, 0.05) !important;
+}
+
+/* ════════════════════════════════════════════════════════════
+   9. OUTLINE-DARK BUTTON — btn--outline-dark
+   ════════════════════════════════════════════════════════════ */
+
+.btn--outline-dark {
+  display:       inline-flex;
+  align-items:   center;
+  justify-content: center;
+  background:    transparent;
+  color:         var(--color-primary);
+  border:        1px solid var(--color-primary);
+  border-radius: 30px;
+  font-family:   var(--font-body);
+  font-size:     18px;
+  font-weight:   400;
+  text-transform: none;
+  padding:       5px 15px;
+  cursor:        pointer;
+  text-decoration: none;
+  transition:    background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease;
+}
+
+.btn--outline-dark:hover {
+  background-color: var(--color-accent);    /* #E3E0AC — TH */
+  border-color:     var(--color-accent);
+  color:            #000000;
+}
